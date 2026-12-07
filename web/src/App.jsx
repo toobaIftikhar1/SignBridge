@@ -1,3 +1,4 @@
+//checks the login session and decides which screen to display
 import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
 import Login from './components/Login';
@@ -14,26 +15,26 @@ const TABS = {
 };
 
 export default function App() {
-  const [session, setSession] = useState(null); // who is logged in (null = nobody)
-  const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState('translate');
+  const [session, setSession] = useState(null); // stores information about the currently logged-in user eg If a user logs in successfully, session will contain their login session information
+  const [loading, setLoading] = useState(true);  //While the app checks whether the user is already logged in loading remains true
+  const [tab, setTab] = useState('translate');  //stores which page/tab is currently selected
 
   useEffect(() => {
-    // Are we already logged in from last time?
+    // Stores the existing session in our session state If nobody is logged in, it stores null
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
       setLoading(false);
     });
-    // Listen for log in / log out.
+    // Starts listening for login and logout events.Whenever the user logs in or out, it updates our session state.
     const { data } = supabase.auth.onAuthStateChange((_event, newSession) => setSession(newSession));
-    return () => data.subscription.unsubscribe();
+    return () => data.subscription.unsubscribe();  //Stops listening for authentication changes when the App component is removed
   }, []);
 
   if (loading) return <p className="page">Loading…</p>;
   if (!session) return <Login />;
-
+ //loading finished so display main application UI
   return (
-    <>
+    <>    
       <header className="topbar">
         <strong>SignBridge</strong>
         <nav>

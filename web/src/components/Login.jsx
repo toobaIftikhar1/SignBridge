@@ -7,17 +7,18 @@ export default function Login() {
   const [isNewUser, setIsNewUser] = useState(false); // false = "Log in", true = "Sign up"
   const [message, setMessage] = useState('');
 
-  async function handleSubmit(event) {
-    event.preventDefault(); // stop the browser from reloading the page
+  async function handleSubmit(event) {   // run when user submits the login or signup form
+    event.preventDefault(); // stop the browser from reloading the page after login
     setMessage('Please wait…');
 
-    const { error } = isNewUser
-      ? await supabase.auth.signUp({ email, password })
-      : await supabase.auth.signInWithPassword({ email, password });
+    const { error } = isNewUser   //error : extracts the error from the response received from Supabase
+      ? await supabase.auth.signUp({ email, password }) //create new account and send to supabase
+      : await supabase.auth.signInWithPassword({ email, password }); //sends the entered credentials to Supabase
 
-    if (error) setMessage(error.message);
-    else if (isNewUser) setMessage('Account created. If Supabase sent you an email, confirm it, then log in.');
-    else setMessage('');
+    //Checking the response
+    if (error) setMessage(error.message); //if error then display error on screen
+    else if (isNewUser) setMessage('Account created. If Supabase sent you an email, confirm it, then log in.');  //runs when there is no error and isNewUser is true
+    else setMessage(''); //user logged in successfully and there's no error so clear the message
   }
 
   return (
