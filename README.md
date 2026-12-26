@@ -2,7 +2,7 @@
 
 **Pakistan Sign Language (PSL) to Urdu/English translator.** SignBridge watches a person sign in front of a webcam, recognises the word, and shows it as Urdu and English text. It also speaks it aloud and saves it to a history.
 
-Built for the AI Lab course (CMPE-341L), Computer Engineering, UET Lahore.
+Built for the AI Lab course, Computer Engineering, UET Lahore.
 
 ## Features
 
@@ -96,9 +96,8 @@ Open http://127.0.0.1:8000/health to check that the models are loaded.
 
 ## Current status and limits
 
-- Trained on a small self-recorded dataset of 5 words (Hello, Thank you, Water, Yes, Never).
+- Trained on a small self-recorded dataset .
 - Accuracy on a random split of one signer is optimistic. For a real number, the test set should be a different signer (the training script supports this by holding out the last signer).
-- Letters (still signs) are implemented but not yet trained on real data.
 - The more people and samples per sign, the better the accuracy.
 
 ## Team
