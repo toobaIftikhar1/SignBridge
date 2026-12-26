@@ -1,16 +1,3 @@
-"""Part 8: train the SignBridge models.
-
-Run from the project folder with (venv) on:
-    python ml/train.py                                   <- uses ml/data/samples.json (your real data)
-    python ml/train.py ml/data/fake_samples.json         <- uses the fake practice data
-
-What it does:
-  1. Loads the samples and turns each one into features (130 numbers, or 30 x 130) with landmarks.py.
-  2. Splits by PERSON: the last signer (e.g. S03) is the test set the model never sees while learning.
-  3. Still signs: trains a Random Forest AND an MLP, keeps the better one.
-  4. Moving signs: trains a Random Forest baseline AND an LSTM, saves the LSTM.
-  5. Prints accuracy, precision, recall, F1 and a confusion matrix, and saves them in ml/models/report.txt.
-"""
 import json
 import sys
 from pathlib import Path
@@ -28,11 +15,9 @@ ML = Path(__file__).resolve().parent
 MODELS = ML / "models"
 report_lines = []  # everything we print is also saved to models/report.txt
 
-
 def say(text=""):
     print(text)
     report_lines.append(text)
-
 
 def split_by_signer(X, y, signers):
     """Test on the LAST signer (a person the model never saw). Train on everyone else."""
@@ -102,7 +87,7 @@ def train_moving_signs(rows):
     say(f"\n##### MOVING SIGNS: {len(rows)} samples #####")
     X = np.array([dynamic_features(r["landmarks"]) for r in rows])  # each sample = 30 x 130 numbers
     labels = sorted(set(r["english"] for r in rows))
-    y = np.array([labels.index(r["english"]) for r in rows])        # Keras needs numbers: 0, 1, 2…
+    y = np.array([labels.index(r["english"]) for r in rows])        # Keras needs numbers: 0, 1, 2
     X_train, X_test, y_train, y_test = split_by_signer(X, y, [r["signer"] for r in rows])
     X_train, y_train = add_noise(X_train, y_train)
     words = lambda numbers: [labels[i] for i in numbers]

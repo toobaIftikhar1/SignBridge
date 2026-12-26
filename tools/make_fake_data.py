@@ -24,9 +24,10 @@ def fake_hand(cx, cy, size, spread):
     """21 points: a wrist and 5 fingers of 4 points each. `spread` opens or closes the fingers."""
     points = [[cx, cy, 0.0]]
     for finger in range(5):
-        angle = -math.pi / 2 + (finger - 2) * 0.35 * spread
+        angle = -math.pi / 2 + (finger - 2) * 0.35 * spread   #Calculates the direction of each finger
         for joint in range(1, 5):
             r = size * joint / 4
+            #calculates the X,Y and Z coordinates of each point
             points.append([cx + r * math.cos(angle) + random.gauss(0, 0.004),
                            cy + r * math.sin(angle) + random.gauss(0, 0.004),
                            random.gauss(0, 0.01)])

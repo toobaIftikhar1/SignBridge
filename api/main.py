@@ -1,14 +1,10 @@
 """Part 9: the prediction server.
 
-Run it from the api folder with (venv) on:
-    cd api
-    uvicorn main:app --reload --port 8000
-
 The browser sends numbers (never video) and gets back the word:
     POST /predict/static   body {"features": [130 numbers]}            -> still sign (letter)
     POST /predict/dynamic  body {"features": [[130 numbers] x 30]}     -> moving sign (word)
     answer: {"english": "Water", "urdu": "پانی", "confidence": 0.91}
-Open http://127.0.0.1:8000/docs to try it in the browser.
+
 """
 import json
 from pathlib import Path
@@ -75,7 +71,7 @@ def predict_static(sign: StillSign):
         raise HTTPException(503, "No still-sign model yet. Run: python ml/train.py, then restart the server.")
     if len(sign.features) != 130:
         raise HTTPException(400, f"Expected 130 numbers, got {len(sign.features)}.")
-    probabilities = still_model.predict_proba([sign.features])[0]  # one probability per sign
+    probabilities = still_model.predict_proba([sign.features])[0]  # AI makes its prediction & one probability per sign
     best = int(np.argmax(probabilities))
     return answer(still_model.classes_[best], probabilities[best])
 
